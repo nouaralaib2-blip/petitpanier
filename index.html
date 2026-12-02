@@ -136,6 +136,7 @@
     <nav>
         <a href="#accueil">Accueil</a>
         <a href="#produits">Nos Produits</a>
+        <a href="#favoris">❤️ Mes favoris</a>
         <a href="#tarifs">Grille des Tarifs</a>
         <a href="#commander">Commander en ligne</a>
     </nav>
@@ -148,6 +149,15 @@
     </header>
 
     <!-- RUBRIQUE 2 : PRODUITS -->
+     <div class="recherche-produits">
+    <input
+        type="text"
+        id="recherche"
+        placeholder="Rechercher un fruit ou un légume..."
+        oninput="rechercherProduit()"
+    >
+    <button type="button" onclick="rechercherProduit()">🔎 Rechercher</button>
+</div>
     <section id="produits">
         <h2>Nos Produits Frais</h2>
         <div class="grid-produits">
@@ -287,6 +297,37 @@
             viderPanier();
             event.target.reset();
         }
+        function rechercherProduit() {
+    const recherche = document.getElementById("recherche").value
+        .toLowerCase()
+        .trim();
+
+    const cartes = document.querySelectorAll("#produits .carte-produit");
+    const resultats = document.getElementById("resultats-recherche");
+
+    resultats.innerHTML = "";
+
+    if (recherche === "") {
+        resultats.textContent = "Tapez le nom d'un fruit ou d'un légume.";
+        return;
+    }
+
+    let trouve = false;
+
+    cartes.forEach(carte => {
+        const nom = carte.textContent.toLowerCase();
+
+        if (nom.includes(recherche)) {
+            const copie = carte.cloneNode(true);
+            resultats.appendChild(copie);
+            trouve = true;
+        }
+    });
+
+    if (!trouve) {
+        resultats.textContent = "Aucun produit trouvé.";
+    }
+}
     </script>
 
 </body>
