@@ -1,9 +1,19 @@
+
 <!doctype html>
 <html lang="fr">
 <head>
     <meta charset="utf-8">
     <title>PetitPanier - Produits, Tarifs & Commande</title>
+
     <style>
+        .image-produit {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: #f4f7f4;
@@ -11,6 +21,7 @@
             margin: 0;
             padding: 0;
         }
+
         /* Barre de navigation (Rubriques) */
         nav {
             background-color: #1b5e20;
@@ -145,7 +156,7 @@
     <header id="accueil">
         <h1>PetitPanier</h1>
         <p>Des fruits frais locaux et de saison livrés directement chez vous.</p>
-        <img src="image" alt="Panier de fruits frais" style="max-width: 300px; border-radius: 10px; margin-top: 15px;">
+        <img src="images/panier-fruits.png" alt="Panier de fruits frais" style="max-width: 300px; border-radius: 10px; margin-top: 15px;">
     </header>
 
     <!-- RUBRIQUE 2 : PRODUITS -->
@@ -160,29 +171,60 @@
 </div>
     <section id="produits">
         <h2>Nos Produits Frais</h2>
-        <div class="grid-produits">
-            <div class="carte">
-                <h3>Panier Découverte</h3>
-                <p>Pommes, poires, bananes et oranges de saison (3 kg).</p>
-                <div class="prix">15,00 €</div>
-                <button onclick="ajouterAuPanier('Panier Découverte', 15)">+ Ajouter au panier</button>
-            </div>
-            <div class="carte">
-                <h3>Panier Familial</h3>
-                <p>Assortiment complet pour toute la famille (6 kg).</p>
-                <div class="prix">28,00 €</div>
-                <button onclick="ajouterAuPanier('Panier Familial', 28)">+ Ajouter au panier</button>
-            </div>
-            <div class="carte">
-                <h3>Panier Vitalité</h3>
-                <p>Fruits rouges, agrumes et kiwis riches en vitamines (4 kg).</p>
-                <div class="prix">22,00 €</div>
-                <button onclick="ajouterAuPanier('Panier Vitalité', 22)">+ Ajouter au panier</button>
-            </div>
-        </div>
+<div class="grid-produits">
+    <div class="carte">
+        <img src="images/panier-decouverte.png" alt="Panier Découverte de fruits" class="image-produit">
+        <h3>Panier Découverte</h3>
+        <p>Pommes, poires, bananes et oranges de saison (3 kg).</p>
+        <div class="prix">15,00 €</div>
+        <button onclick="ajouterAuPanier('Panier Découverte', 15)">+ Ajouter au panier</button>
+    </div>
+
+    <div class="carte">
+        <img src="images/panier-familial.png" alt="Panier Familial de fruits" class="image-produit">
+        <h3>Panier Familial</h3>
+        <p>Assortiment complet pour toute la famille (6 kg).</p>
+        <div class="prix">28,00 €</div>
+        <button onclick="ajouterAuPanier('Panier Familial', 28)">+ Ajouter au panier</button>
+    </div>
+
+    <div class="carte">
+        <img src="images/panier-vitalite.png" alt="Panier Vitalité de fruits" class="image-produit">
+        <h3>Panier Vitalité</h3>
+        <p>Fruits rouges, agrumes et kiwis riches en vitamines (4 kg).</p>
+        <div class="prix">22,00 €</div>
+        <button onclick="ajouterAuPanier('Panier Vitalité', 22)">+ Ajouter au panier</button>
+    </div>
+</div>
     </section>
 
-    <!-- RUBRIQUE 3 : TARIFS -->
+   
+<!-- RUBRIQUE PROMOTIONS -->
+<section id="promotions">
+    <h2>Nos Promotions</h2>
+
+    <div class="carte">
+        <h3>Offre spéciale - Panier Vitalité</h3>
+        <p>Profitez de notre panier composé de fruits rouges, agrumes et kiwis.</p>
+
+        <p>
+            <span style="text-decoration: line-through; color: #888;">
+                22,00 €
+            </span>
+            <strong style="color: #c62828; font-size: 1.4em;">
+                19,80 €
+            </strong>
+        </p>
+
+        <p><strong>10 % de réduction !</strong></p>
+
+        <button type="button"
+            onclick="ajouterAuPanier('Panier Vitalité - Promotion', 19.80)">
+            Profiter de l'offre
+        </button>
+    </div>
+</section>
+
     <section id="tarifs">
         <h2>Grille des Tarifs & Abonnements</h2>
         <table>
@@ -222,28 +264,42 @@
         <h2>Passer une Commande en Ligne</h2>
         
         <div id="recap-panier">
-            <strong>Votre panier actuel :</strong> <span id="liste-articles">Aucun article sélectionné</span><br>
+            <strong>Votre panier actuel :</strong>
+<div id="liste-articles">Aucun article sélectionné</div>
             <strong>Total à payer :</strong> <span id="total-prix">0,00</span> €
             <button type="button" onclick="viderPanier()" style="background:#c62828; padding:5px 10px; font-size:0.8em; margin-left:15px;">Vider</button>
         </div>
 
         <form onsubmit="validerCommande(event)">
-            <div class="form-group">
-                <label for="nom">Nom complet :</label>
-                <input type="text" id="nom" placeholder="Ex: Nouara Laïb" required>
-            </div>
-            <div class="form-group">
-                <label for="adresse">Adresse de livraison :</label>
-                <input type="text" id="adresse" placeholder="Ex: 12 rue des Lilas, Paris" required>
-            </div>
-            <div class="form-group">
-                <label for="livraison">Créneau de livraison souhaité :</label>
-                <select id="livraison">
-                    <option value="Matin (9h - 12h)">Matin (9h - 12h)</option>
-                    <option value="Après-midi (14h - 18h)">Après-midi (14h - 18h)</option>
-                    <option value="Soir (18h - 20h)">Soir (18h - 20h)</option>
-                </select>
-            </div>
+            <form onsubmit="validerCommande(event)">
+    <div class="form-group">
+        <label for="nom">Nom complet :</label>
+        <input type="text" id="nom" placeholder="Ex: Nouara Laïb" required>
+    </div>
+
+    <div class="form-group">
+        <label for="email">Adresse e-mail :</label>
+        <input type="email" id="email" placeholder="Ex: exemple@gmail.com" required>
+    </div>
+
+    <div class="form-group">
+        <label for="telephone">Numéro de téléphone :</label>
+        <input type="tel" id="telephone" placeholder="Ex: 06 12 34 56 78" required>
+    </div>
+
+    <div class="form-group">
+        <label for="adresse">Adresse de livraison :</label>
+        <input type="text" id="adresse" placeholder="Ex: 12 rue des Lilas, Paris" required>
+    </div>
+
+    <div class="form-group">
+        <label for="livraison">Créneau de livraison souhaité :</label>
+        <select id="livraison">
+            <option value="Matin (9h - 12h)">Matin (9h - 12h)</option>
+            <option value="Après-midi (14h - 18h)">Après-midi (14h - 18h)</option>
+            <option value="Soir (18h - 20h)">Soir (18h - 20h)</option>
+        </select>
+    </div>
             <button type="submit">Confirmer la commande</button>
         </form>
 
@@ -256,46 +312,34 @@
 
     <!-- LOGIQUE JAVASCRIPT POUR LE PANIER ET LA COMMANDE -->
     <script>
-        let panier = [];
-        let total = 0;
+        
+let panier = [];
 
-        function ajouterAuPanier(nom, prix) {
-            panier.push(nom);
-            total += prix;
-            mettreAJourAffichage();
-        }
+function ajouterAuPanier(nom, prix) {
+    const produit = panier.find(article => article.nom === nom);
 
-        function viderPanier() {
-            panier = [];
-            total = 0;
-            mettreAJourAffichage();
-        }
+    if (produit) {
+        produit.quantite++;
+    } else {
+        panier.push({
+            nom: nom,
+            prix: prix,
+            quantite: 1
+        });
+    }
 
-        function mettreAJourAffichage() {
-            const listeEl = document.getElementById('liste-articles');
-            const totalEl = document.getElementById('total-prix');
-            
-            if (panier.length === 0) {
-                listeEl.textContent = "Aucun article sélectionné";
-            } else {
-                listeEl.textContent = panier.join(", ");
-            }
-            totalEl.textContent = total.toFixed(2).replace('.', ',');
-        }
+    mettreAJourAffichage();
+}
 
-        function validerCommande(event) {
-            event.preventDefault();
-            if (panier.length === 0) {
-                alert("Veuillez ajouter au moins un panier dans la rubrique 'Nos Produits' avant de commander.");
-                return;
-            }
-            const nom = document.getElementById('nom').value;
-            const creneau = document.getElementById('livraison').value;
-            const msg = document.getElementById('message-confirmation');
-            
-            msg.textContent = `Merci ${nom} ! Votre commande (${total.toFixed(2)} €) est validée pour une livraison : ${creneau}.`;
-            viderPanier();
-            event.target.reset();
+function changerQuantite(nom, variation) {
+    const produit = panier.find(article => article.nom === nom);
+
+    if (produit) {
+        produit.quantite += variation;
+
+        if (produit.quantite <= 0) {
+            supprimerProduit(nom);
+            return;
         }
         function rechercherProduit() {
     const recherche = document.getElementById("recherche").value
@@ -332,3 +376,4 @@
 
 </body>
 </html>
+
