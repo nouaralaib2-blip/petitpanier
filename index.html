@@ -144,13 +144,13 @@
 <body>
 
     <!-- MENU DE NAVIGATION (LES RUBRIQUES) -->
-   <nav>
-    <a href="#accueil">Accueil</a>
-    <a href="#produits">Nos Produits</a>
-    <a href="#promotions">Promotions</a>
-    <a href="#tarifs">Grille des Tarifs</a>
-    <a href="#commander">Commander en ligne</a>
-</nav>
+    <nav>
+        <a href="#accueil">Accueil</a>
+        <a href="#produits">Nos Produits</a>
+        <a href="#favoris">❤️ Mes favoris</a>
+        <a href="#tarifs">Grille des Tarifs</a>
+        <a href="#commander">Commander en ligne</a>
+    </nav>
 
     <!-- RUBRIQUE 1 : ACCUEIL -->
     <header id="accueil">
@@ -160,6 +160,15 @@
     </header>
 
     <!-- RUBRIQUE 2 : PRODUITS -->
+     <div class="recherche-produits">
+    <input
+        type="text"
+        id="recherche"
+        placeholder="Rechercher un fruit ou un légume..."
+        oninput="rechercherProduit()"
+    >
+    <button type="button" onclick="rechercherProduit()">🔎 Rechercher</button>
+</div>
     <section id="produits">
         <h2>Nos Produits Frais</h2>
 <div class="grid-produits">
@@ -332,75 +341,38 @@ function changerQuantite(nom, variation) {
             supprimerProduit(nom);
             return;
         }
-    }
+        function rechercherProduit() {
+    const recherche = document.getElementById("recherche").value
+        .toLowerCase()
+        .trim();
 
-    mettreAJourAffichage();
-}
+    const cartes = document.querySelectorAll("#produits .carte-produit");
+    const resultats = document.getElementById("resultats-recherche");
 
-function supprimerProduit(nom) {
-    panier = panier.filter(article => article.nom !== nom);
-    mettreAJourAffichage();
-}
+    resultats.innerHTML = "";
 
-function viderPanier() {
-    panier = [];
-    mettreAJourAffichage();
-}
-
-function mettreAJourAffichage() {
-    const listeEl = document.getElementById('liste-articles');
-    const totalEl = document.getElementById('total-prix');
-
-    if (panier.length === 0) {
-        listeEl.textContent = "Aucun article sélectionné";
-    } else {
-        listeEl.innerHTML = panier.map(article => `
-            <div style="margin: 10px 0; padding: 10px; border-bottom: 1px solid #ddd;">
-                <strong>${article.nom}</strong>
-                <br>
-                Quantité : ${article.quantite}
-                <button type="button" onclick="changerQuantite('${article.nom}', 1)">+</button>
-                <button type="button" onclick="changerQuantite('${article.nom}', -1)">−</button>
-                <button type="button" onclick="supprimerProduit('${article.nom}')">Supprimer</button>
-                <br>
-                Sous-total : ${(article.prix * article.quantite).toFixed(2)} €
-            </div>
-        `).join('');
-    }
-
-    const total = panier.reduce(
-        (somme, article) => somme + article.prix * article.quantite,
-        0
-    );
-
-    totalEl.textContent = total.toFixed(2).replace('.', ',');
-}
-
-function validerCommande(event) {
-    event.preventDefault();
-
-    if (panier.length === 0) {
-        alert("Veuillez ajouter au moins un panier avant de commander.");
+    if (recherche === "") {
+        resultats.textContent = "Tapez le nom d'un fruit ou d'un légume.";
         return;
     }
 
-    const nom = document.getElementById('nom').value;
-const email = document.getElementById('email').value;
-const telephone = document.getElementById('telephone').value;
-const adresse = document.getElementById('adresse').value;
-const creneau = document.getElementById('livraison').value;
-const msg = document.getElementById('message-confirmation');
-    const total = panier.reduce(
-        (somme, article) => somme + article.prix * article.quantite,
-        0
-    );
+    let trouve = false;
 
-   msg.textContent = `Merci ${nom} ! Votre commande (${total.toFixed(2)} €) est confirmée. Adresse : ${adresse}. Téléphone : ${telephone}. E-mail : ${email}. Livraison : ${creneau}.`;
+    cartes.forEach(carte => {
+        const nom = carte.textContent.toLowerCase();
 
-    viderPanier();
-    event.target.reset();
+        if (nom.includes(recherche)) {
+            const copie = carte.cloneNode(true);
+            resultats.appendChild(copie);
+            trouve = true;
+        }
+    });
+
+    if (!trouve) {
+        resultats.textContent = "Aucun produit trouvé.";
+    }
 }
- </script>
+    </script>
 
 </body>
 </html>

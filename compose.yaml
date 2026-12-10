@@ -3,7 +3,7 @@ services:
     build: .
     image: petitpanier:2.0
     ports:
-      - "8081:8080"
+      - "8082:8080"
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://localhost:8080/"]
       interval: 10s
